@@ -24,7 +24,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 10px); -webkit-text-size-adjust: 100%; }
-html { background: var(--night); }
+html { background: var(--night); overflow-x: hidden; overflow-x: clip; }
 body {
   font-family: "Poppins", system-ui, sans-serif;
   /* fundo de reserva: aparece mesmo se o céu animado não carregar */
@@ -36,6 +36,8 @@ body {
   color: var(--white);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -72,11 +74,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .h2 { width: 40vw; height: 40vw; background: #2a1450; bottom: -10%; right: -10vw; animation: drift 32s ease-in-out infinite reverse; }
 @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8vw, -6vh) scale(1.15); } }
 
-.grain { position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .12; mix-blend-mode: overlay;
+.grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .12; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite; }
-@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
+@keyframes grain { 0% { background-position: 0 0; } 25% { background-position: -37px 23px; } 50% { background-position: 41px -17px; }
+  75% { background-position: -19px -43px; } 100% { background-position: 0 0; } }
 .vignette { position: fixed; inset: 0; z-index: 89; pointer-events: none;
   background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55) 100%); }
 
@@ -142,7 +144,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ==========================================================
    Hero
    ========================================================== */
-.hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center;
+.hero { overflow-x: clip; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center;
   gap: 4rem; padding: calc(var(--nav-h) + 3rem) 5vw 4rem; max-width: 1280px; margin: 0 auto; position: relative; }
 .now-playing { display: inline-flex; align-items: center; gap: .7rem; padding: .45rem 1rem .45rem .8rem; border-radius: 999px;
   background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: .8rem; color: var(--muted); margin-bottom: 1.4rem; }
@@ -382,7 +384,7 @@ main, .footer { position: relative; z-index: 1; }
   .s-b { right: 0; bottom: 8%; }
   .scroll-hint { display: none; }
 
-  .marquee { margin: .5rem -4vw 1rem; }
+  .marquee { margin: .5rem -10px 1rem; transform: rotate(-1.5deg); }
   .marquee-track { font-size: .95rem; animation-duration: 22s; }
 
   .section { padding: 4.2rem 6vw; }
@@ -446,7 +448,12 @@ main, .footer { position: relative; z-index: 1; }
   .mobile-bar .btn { padding: .7rem 1.3rem; font-size: .95rem; }
 
   /* efeitos mais leves no celular */
-  .grain { opacity: .09; }
+  .grain { opacity: .08; animation: none; }
+  .moon, .haze { animation: none; }
+  .hero-visual .frame, .sticker, .price-tag { animation: none; }
+  .vinyl { right: -6%; }
+  /* o menu em tela cheia precisa escapar do desfoque da barra */
+  .menu-open .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: transparent; box-shadow: none; }
   .reveal { filter: none; transform: translateY(26px); }
 }
 
