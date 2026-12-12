@@ -8,8 +8,9 @@
   <meta name="description" content="Assine YouTube Premium por apenas R$ 6,99: sem anúncios, downloads, segundo plano e YouTube Music incluso. Ativação rápida pelo WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,700;1,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,800;1,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <!-- Céu noturno animado -->
@@ -78,7 +79,10 @@
         <div class="vinyl" aria-hidden="true"><span></span></div>
         <div class="glow-ring" aria-hidden="true"></div>
         <div class="frame tilt">
-          <img src="assets/youtube%20de%20gomes%202.jpeg" alt="Arte de divulgação: YouTube Premium por R$ 6,99" class="hero-img">
+          <picture>
+            <source srcset="assets/hero.webp" type="image/webp">
+            <img src="assets/youtube%20de%20gomes%202.jpeg" alt="Arte de divulgação: YouTube Premium por R$ 6,99" class="hero-img" width="720" height="1282" fetchpriority="high" decoding="async">
+          </picture>
           <span class="frame-shine" aria-hidden="true"></span>
         </div>
         <span class="sticker s-a mono" aria-hidden="true">sem anúncios ✦</span>
@@ -165,7 +169,10 @@
     <section class="section offer" id="oferta">
       <div class="offer-visual reveal" data-parallax="0.06">
         <div class="frame tilt">
-          <img src="assets/youtube%20de%20gomes.jpeg" alt="Arte de divulgação com os benefícios e o preço de R$ 6,99" class="offer-img" loading="lazy">
+          <picture>
+            <source srcset="assets/oferta.webp" type="image/webp">
+            <img src="assets/youtube%20de%20gomes.jpeg" alt="Arte de divulgação com os benefícios e o preço de R$ 6,99" class="offer-img" width="800" height="875" loading="lazy" decoding="async">
+          </picture>
           <span class="frame-shine" aria-hidden="true"></span>
         </div>
       </div>
@@ -261,6 +268,6 @@
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
   </a>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
