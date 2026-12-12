@@ -2,22 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07070d">
   <title>Premium Barato | YouTube Premium por R$ 6,99</title>
   <meta name="description" content="Assine YouTube Premium por apenas R$ 6,99: sem anúncios, downloads, segundo plano e YouTube Music incluso. Ativação rápida pelo WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,700;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,700;1,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Fundo animado -->
-  <div class="bg" aria-hidden="true">
-    <span class="streak s1"></span>
-    <span class="streak s2"></span>
-    <span class="streak s3"></span>
-    <canvas id="particles"></canvas>
+  <!-- Céu noturno animado -->
+  <div class="sky" aria-hidden="true">
+    <canvas id="stars"></canvas>
+    <div class="moon"></div>
+    <div class="haze h1"></div>
+    <div class="haze h2"></div>
   </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- Navegação -->
   <header class="nav" id="nav">
@@ -25,33 +29,44 @@
       <span class="brand-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
       Premium<strong>Barato</strong>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="menu">
       <a href="#beneficios">Benefícios</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#oferta">Oferta</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="#" class="btn js-whats menu-cta">Assinar por R$ 6,99</a>
     </nav>
-    <a href="#" class="btn btn-sm js-whats">Assinar agora</a>
+    <a href="#" class="btn btn-sm js-whats nav-cta">Assinar agora</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <main>
     <!-- HERO -->
     <section class="hero" id="inicio">
       <div class="hero-text">
-        <span class="badge reveal">👑 Oferta por tempo limitado</span>
-        <h1 class="reveal">
-          YouTube <span class="red">Premium</span><br>
-          <em>sem pesar no bolso</em>
+        <div class="now-playing reveal">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="mono">tocando agora · <b>premium vibes</b></span>
+        </div>
+        <h1>
+          <span class="line"><span class="word">YouTube</span></span>
+          <span class="line"><span class="word red glow-text">Premium</span></span>
+          <span class="line sub"><span class="word">sem pesar no bolso</span></span>
         </h1>
-        <p class="reveal">Mais liberdade para você curtir o que ama: vídeos sem anúncios, downloads, reprodução em segundo plano e YouTube Music incluso.</p>
+        <p class="reveal">Aquela madrugada de vídeos e músicas, sem nenhum anúncio no meio. Downloads, segundo plano e YouTube Music incluso.</p>
 
-        <div class="price-tag reveal">
-          <span class="price-label">Por apenas</span>
-          <span class="price"><small>R$</small>6,99</span>
+        <div class="price-row reveal">
+          <div class="price-tag">
+            <span class="price-label mono">por apenas</span>
+            <span class="price"><small>R$</small>6,99</span>
+          </div>
+          <span class="price-note mono">✦ ativação rápida<br>✦ direto na sua conta</span>
         </div>
 
         <div class="hero-cta reveal">
-          <a href="#" class="btn btn-glow js-whats">
+          <a href="#" class="btn btn-glow js-whats magnetic">
             <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
             Chamar no WhatsApp
           </a>
@@ -59,51 +74,52 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal">
+      <div class="hero-visual reveal" data-parallax="0.08">
+        <div class="vinyl" aria-hidden="true"><span></span></div>
         <div class="glow-ring" aria-hidden="true"></div>
-        <img src="assets/youtube%20de%20gomes%202.jpeg" alt="Arte de divulgação: YouTube Premium por R$ 6,99" class="hero-img tilt">
+        <div class="frame tilt">
+          <img src="assets/youtube%20de%20gomes%202.jpeg" alt="Arte de divulgação: YouTube Premium por R$ 6,99" class="hero-img">
+          <span class="frame-shine" aria-hidden="true"></span>
+        </div>
+        <span class="sticker s-a mono" aria-hidden="true">sem anúncios ✦</span>
+        <span class="sticker s-b mono" aria-hidden="true">♪ music incluso</span>
       </div>
+
+      <a href="#beneficios" class="scroll-hint" aria-label="Rolar para baixo"><span></span></a>
     </section>
 
     <!-- Faixa rolante -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Sem anúncios</span><span>★</span><span>Downloads offline</span><span>★</span><span>Segundo plano</span><span>★</span><span>YouTube Music</span><span>★</span><span>Ativação rápida</span><span>★</span>
-        <span>Sem anúncios</span><span>★</span><span>Downloads offline</span><span>★</span><span>Segundo plano</span><span>★</span><span>YouTube Music</span><span>★</span><span>Ativação rápida</span><span>★</span>
+        <span>Sem anúncios</span><span class="dot">☾</span><span>Downloads offline</span><span class="dot">☾</span><span>Segundo plano</span><span class="dot">☾</span><span>YouTube Music</span><span class="dot">☾</span><span>Ativação rápida</span><span class="dot">☾</span>
+        <span>Sem anúncios</span><span class="dot">☾</span><span>Downloads offline</span><span class="dot">☾</span><span>Segundo plano</span><span class="dot">☾</span><span>YouTube Music</span><span class="dot">☾</span><span>Ativação rápida</span><span class="dot">☾</span>
       </div>
     </div>
 
     <!-- BENEFÍCIOS -->
     <section class="section" id="beneficios">
+      <span class="kicker mono reveal">01 · benefícios</span>
       <h2 class="title reveal">Tudo o que o <span class="red">Premium</span> oferece</h2>
-      <p class="subtitle reveal">Sua experiência no YouTube ainda melhor.</p>
+      <p class="subtitle reveal">Sua experiência no YouTube ainda melhor, de dia ou de madrugada.</p>
 
       <div class="cards">
         <article class="card reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
-          </div>
+          <div class="card-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="accent" d="M5.6 5.6l12.8 12.8"/></svg></div>
           <h3>Sem anúncios</h3>
           <p>Assista sem interrupções, do começo ao fim.</p>
         </article>
         <article class="card reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          </div>
+          <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
           <h3>Downloads</h3>
           <p>Salve vídeos e assista offline onde quiser.</p>
         </article>
         <article class="card reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 9v6l4-3z"/></svg>
-          </div>
+          <div class="card-ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 9v6l4-3z"/></svg></div>
           <h3>Segundo plano</h3>
           <p>Continue ouvindo mesmo com o app fechado.</p>
         </article>
         <article class="card reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          </div>
+          <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
           <h3>YouTube Music</h3>
           <p>Músicas sem anúncios, incluso na assinatura.</p>
         </article>
@@ -112,40 +128,50 @@
 
     <!-- COMO FUNCIONA -->
     <section class="section" id="como-funciona">
+      <span class="kicker mono reveal">02 · passo a passo</span>
       <h2 class="title reveal">Como <span class="red">funciona?</span></h2>
       <p class="subtitle reveal">Três passos e pronto.</p>
 
-      <div class="steps">
+      <div class="steps" id="steps">
+        <div class="steps-line" aria-hidden="true"><span></span></div>
         <div class="step reveal">
           <span class="step-num">1</span>
           <div class="step-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-          <h3>Você recebe um convite</h3>
-          <p>Depois do pagamento, enviamos o convite para o seu e-mail.</p>
+          <div>
+            <h3>Você recebe um convite</h3>
+            <p>Depois do pagamento, enviamos o convite para o seu e-mail.</p>
+          </div>
         </div>
-        <div class="step-arrow reveal" aria-hidden="true">➜</div>
         <div class="step reveal">
           <span class="step-num">2</span>
           <div class="step-ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6s7 2 7 6M16 12l2 2 4-4"/></svg></div>
-          <h3>Aceita na sua conta</h3>
-          <p>É só aceitar diretamente na sua própria conta.</p>
+          <div>
+            <h3>Aceita na sua conta</h3>
+            <p>É só aceitar diretamente na sua própria conta.</p>
+          </div>
         </div>
-        <div class="step-arrow reveal" aria-hidden="true">➜</div>
         <div class="step reveal">
           <span class="step-num">3</span>
           <div class="step-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z"/></svg></div>
-          <h3>E pronto!</h3>
-          <p>Agora é só aproveitar o Premium.</p>
+          <div>
+            <h3>E pronto!</h3>
+            <p>Agora é só aproveitar o Premium.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- OFERTA -->
     <section class="section offer" id="oferta">
-      <div class="offer-visual reveal">
-        <img src="assets/youtube%20de%20gomes.jpeg" alt="Arte de divulgação com os benefícios e o preço de R$ 6,99" class="offer-img tilt">
+      <div class="offer-visual reveal" data-parallax="0.06">
+        <div class="frame tilt">
+          <img src="assets/youtube%20de%20gomes.jpeg" alt="Arte de divulgação com os benefícios e o preço de R$ 6,99" class="offer-img" loading="lazy">
+          <span class="frame-shine" aria-hidden="true"></span>
+        </div>
       </div>
 
       <div class="offer-text">
+        <span class="kicker mono reveal">03 · oferta</span>
         <h2 class="title left reveal">Garanta já <span class="red">o seu!</span></h2>
 
         <div class="offer-boxes">
@@ -166,11 +192,11 @@
         </div>
 
         <div class="big-price reveal">
-          <span class="big-price-label">Apenas</span>
+          <span class="big-price-label mono">apenas</span>
           <span class="big-price-value"><small>R$</small>6,99</span>
         </div>
 
-        <a href="#" class="btn btn-glow btn-lg js-whats reveal">Quero meu Premium</a>
+        <a href="#" class="btn btn-glow btn-lg js-whats magnetic reveal">Quero meu Premium</a>
 
         <ul class="trust reveal">
           <li><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Compra segura</li>
@@ -182,31 +208,34 @@
 
     <!-- FAQ -->
     <section class="section" id="duvidas">
+      <span class="kicker mono reveal">04 · dúvidas</span>
       <h2 class="title reveal">Dúvidas <span class="red">frequentes</span></h2>
       <div class="faq">
         <details class="reveal">
           <summary>Preciso passar minha senha?</summary>
-          <p>Não. Você recebe um convite no seu e-mail e aceita direto na sua própria conta.</p>
+          <div class="faq-body"><p>Não. Você recebe um convite no seu e-mail e aceita direto na sua própria conta.</p></div>
         </details>
         <details class="reveal">
           <summary>Quanto tempo demora a ativação?</summary>
-          <p>A ativação é rápida: assim que o pagamento é confirmado, enviamos o convite pelo WhatsApp e e-mail.</p>
+          <div class="faq-body"><p>A ativação é rápida: assim que o pagamento é confirmado, enviamos o convite pelo WhatsApp e e-mail.</p></div>
         </details>
         <details class="reveal">
           <summary>Funciona no celular, TV e computador?</summary>
-          <p>Sim. O Premium fica vinculado à sua conta e funciona em qualquer aparelho em que você estiver logado.</p>
+          <div class="faq-body"><p>Sim. O Premium fica vinculado à sua conta e funciona em qualquer aparelho em que você estiver logado.</p></div>
         </details>
         <details class="reveal">
           <summary>E se eu tiver algum problema?</summary>
-          <p>É só chamar no WhatsApp. Damos suporte caso precise.</p>
+          <div class="faq-body"><p>É só chamar no WhatsApp. Damos suporte caso precise.</p></div>
         </details>
       </div>
     </section>
 
     <!-- CTA FINAL -->
     <section class="final-cta reveal">
-      <h2><em>Mais liberdade.</em><br><em class="red">Mais entretenimento.</em></h2>
-      <a href="#" class="btn btn-glow btn-lg js-whats">Chame agora no WhatsApp</a>
+      <div class="final-moon" aria-hidden="true"></div>
+      <span class="mono final-kicker">☾ boa noite, sem anúncios</span>
+      <h2><em>Mais liberdade.</em><br><em class="red glow-text">Mais entretenimento.</em></h2>
+      <a href="#" class="btn btn-glow btn-lg js-whats magnetic">Chame agora no WhatsApp</a>
     </section>
   </main>
 
@@ -215,7 +244,19 @@
     <p class="disclaimer">Este site não é afiliado, patrocinado nem mantido pelo YouTube ou pela Google LLC. YouTube e YouTube Premium são marcas registradas da Google LLC.</p>
   </footer>
 
-  <!-- Botão flutuante -->
+  <!-- Barra fixa de compra (celular) -->
+  <div class="mobile-bar" id="mobileBar">
+    <div class="mobile-bar-price">
+      <span class="mono">YouTube Premium</span>
+      <strong>R$ 6,99</strong>
+    </div>
+    <a href="#" class="btn btn-glow js-whats">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+      Assinar
+    </a>
+  </div>
+
+  <!-- Botão flutuante (computador) -->
   <a href="#" class="whats-float js-whats" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
   </a>
