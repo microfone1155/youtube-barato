@@ -97,7 +97,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .brand-icon { display: grid; place-items: center; width: 34px; height: 24px; border-radius: 7px;
   background: var(--red); box-shadow: var(--glow); }
 .brand-icon svg { fill: #fff; width: 14px; height: 14px; }
-.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links { display: flex; align-items: center; gap: 2rem; margin-left: auto; margin-right: 1rem; }
+.nav-cta { margin-left: .8rem; }
 .nav-links a:not(.btn) { font-size: .92rem; color: var(--muted); position: relative; transition: color .25s; }
 .nav-links a:not(.btn)::after { content: ""; position: absolute; left: 0; bottom: -5px; height: 2px; width: 100%;
   background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
@@ -148,7 +149,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: var(--panel); border: 1px solid var(--line); font-size: .8rem; color: var(--muted); margin-bottom: 1.4rem; }
 .now-playing b { color: var(--white); font-weight: 700; }
 .eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
-.eq i { width: 3px; height: 16px; border-radius: 2px; background: var(--red); transform-origin: 50% 100%; animation: eq 1s ease-in-out infinite; }
+.eq i { width: 3px; height: 16px; border-radius: 2px; background: var(--red); transform-origin: 50% 100%;
+  transform: scaleY(.3); animation: eq 1s ease-in-out infinite paused; transition: transform .4s; }
+.music-on .eq i { animation-play-state: running; }
+button.now-playing { font: inherit; color: var(--muted); font-size: .8rem; cursor: pointer;
+  transition: border-color .3s, background .3s, opacity .9s var(--ease), transform 1s var(--ease); }
+button.now-playing:hover { border-color: rgba(255, 42, 42, .6); }
+.music-on button.now-playing { border-color: rgba(255, 42, 42, .5); background: rgba(60, 12, 20, .7); }
+/* botão de música na barra do topo */
+.music-btn { position: relative; z-index: 2; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .04); transition: border-color .3s, background .3s, transform .3s; }
+.music-btn:hover { border-color: var(--red); }
+.music-btn svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; grid-area: 1 / 1; }
+.music-btn .i-on { display: none; }
+.music-on .music-btn { border-color: var(--red); background: rgba(255, 42, 42, .15); }
+.music-on .music-btn .i-on { display: block; animation: beat 1.2s ease-in-out infinite; }
+.music-on .music-btn .i-off { display: none; }
+.music-on .music-btn::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--red);
+  animation: ring 2s ease-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 .eq i:nth-child(1) { animation-delay: -.2s; } .eq i:nth-child(2) { animation-delay: -.6s; }
 .eq i:nth-child(3) { animation-delay: -.4s; } .eq i:nth-child(4) { animation-delay: -.8s; }
 @keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
@@ -363,6 +382,7 @@ main, .footer { position: relative; z-index: 1; }
 
   /* menu em tela cheia */
   .nav-cta { display: none; }
+  .music-btn { margin-left: auto; margin-right: -.4rem; width: 40px; height: 40px; }
   .burger { display: block; }
   .nav-links { position: fixed; inset: 0; z-index: 1; flex-direction: column; justify-content: center; gap: 1.6rem;
     background: rgba(8, 7, 14, .97);

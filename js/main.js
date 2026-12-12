@@ -314,3 +314,79 @@ $$(".faq details").forEach((d) => {
     start();
   }
 })();
+
+// ===== Música de fundo lofi =====
+// Os navegadores não deixam tocar som sozinho: a música começa no primeiro toque/clique
+// do visitante na página (a menos que ele tenha desligado antes) e tem botão para ligar/desligar.
+(function music() {
+  const audio = $("#bgm");
+  if (!audio) return;
+  const toggles = $$(".js-music");
+  const states = $$(".np-state");
+  const VOLUME = 0.35;
+  const KEY = "lofi-musica";
+  let fadeRaf = 0;
+  let wantPlaying = false;
+
+  function setUI(on) {
+    document.body.classList.toggle("music-on", on);
+    toggles.forEach((b) => {
+      b.setAttribute("aria-pressed", on);
+      if (b.classList.contains("music-btn")) b.setAttribute("aria-label", on ? "Desligar música de fundo" : "Ligar música de fundo");
+    });
+    states.forEach((s) => (s.textContent = on ? "tocando agora" : "toque para ouvir"));
+  }
+
+  // aumenta/diminui o volume aos poucos (no iPhone o volume é fixo e isso é ignorado)
+  function fadeTo(target, ms, done) {
+    cancelAnimationFrame(fadeRaf);
+    const from = audio.volume;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / ms);
+      audio.volume = from + (target - from) * k;
+      if (k < 1) fadeRaf = requestAnimationFrame(step);
+      else if (done) done();
+    };
+    fadeRaf = requestAnimationFrame(step);
+  }
+
+  function play() {
+    wantPlaying = true;
+    audio.volume = 0;
+    const p = audio.play();
+    setUI(true);
+    if (p && p.catch) p.catch(() => { wantPlaying = false; setUI(false); });
+    fadeTo(VOLUME, 1800);
+  }
+
+  function pause() {
+    wantPlaying = false;
+    setUI(false);
+    fadeTo(0, 500, () => audio.pause());
+  }
+
+  toggles.forEach((b) => b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (wantPlaying) { pause(); localStorage.setItem(KEY, "off"); }
+    else { play(); localStorage.setItem(KEY, "on"); }
+  }));
+
+  // primeiro toque/clique/tecla em qualquer lugar liga a música
+  const firstInteraction = (e) => {
+    ["pointerdown", "keydown"].forEach((ev) => window.removeEventListener(ev, firstInteraction, true));
+    if (e.target.closest && e.target.closest(".js-music")) return; // o próprio botão já cuida disso
+    if (localStorage.getItem(KEY) === "off" || wantPlaying) return;
+    play();
+  };
+  ["pointerdown", "keydown"].forEach((ev) => window.addEventListener(ev, firstInteraction, true));
+
+  // pausa quando a aba fica escondida e volta quando o visitante retorna
+  document.addEventListener("visibilitychange", () => {
+    if (!wantPlaying) return;
+    if (document.hidden) audio.pause();
+    else audio.play().catch(() => {});
+  });
+
+  setUI(false);
+})();
