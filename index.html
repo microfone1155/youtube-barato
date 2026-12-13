@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,800;1,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <!-- Céu noturno animado -->
@@ -51,7 +51,7 @@
     <!-- HERO -->
     <section class="hero" id="inicio">
       <div class="hero-text">
-        <button type="button" class="now-playing reveal js-music" aria-pressed="false">
+        <button type="button" class="now-playing glass reveal js-music" aria-pressed="false">
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="mono"><span class="np-state">toque para ouvir</span> · <b>lofi vibes</b></span>
         </button>
@@ -67,11 +67,11 @@
             <span class="price-label mono">por apenas</span>
             <span class="price"><small>R$</small>6,99</span>
           </div>
-          <span class="price-note mono">✦ ativação rápida<br>✦ direto na sua conta</span>
+          <span class="price-note mono">ativação rápida<br>direto na sua conta</span>
         </div>
 
         <div class="hero-cta reveal">
-          <a href="#" class="btn btn-glow js-whats magnetic">
+          <a href="#" class="btn btn-glow js-whats">
             <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
             Chamar no WhatsApp
           </a>
@@ -89,8 +89,8 @@
           </picture>
           <span class="frame-shine" aria-hidden="true"></span>
         </div>
-        <span class="sticker s-a mono" aria-hidden="true">sem anúncios ✦</span>
-        <span class="sticker s-b mono" aria-hidden="true">♪ music incluso</span>
+        <span class="sticker glass s-a mono" aria-hidden="true">sem anúncios</span>
+        <span class="sticker glass s-b mono" aria-hidden="true">♪ music incluso</span>
       </div>
 
       <a href="#beneficios" class="scroll-hint" aria-label="Rolar para baixo"><span></span></a>
@@ -106,67 +106,57 @@
 
     <!-- BENEFÍCIOS -->
     <section class="section" id="beneficios">
-      <span class="kicker mono reveal">01 · benefícios</span>
+      <span class="kicker mono reveal">lado A · o que vem junto</span>
       <h2 class="title reveal">Tudo o que o <span class="red">Premium</span> oferece</h2>
       <p class="subtitle reveal">Sua experiência no YouTube ainda melhor, de dia ou de madrugada.</p>
 
-      <div class="cards">
-        <article class="card reveal">
-          <div class="card-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="accent" d="M5.6 5.6l12.8 12.8"/></svg></div>
-          <h3>Sem anúncios</h3>
-          <p>Assista sem interrupções, do começo ao fim.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
-          <h3>Downloads</h3>
-          <p>Salve vídeos e assista offline onde quiser.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 9v6l4-3z"/></svg></div>
-          <h3>Segundo plano</h3>
-          <p>Continue ouvindo mesmo com o app fechado.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-          <h3>YouTube Music</h3>
-          <p>Músicas sem anúncios, incluso na assinatura.</p>
-        </article>
-      </div>
+      <ol class="tracklist">
+        <li class="track reveal">
+          <span class="tk-n mono">A1</span>
+          <div class="tk-text"><h3>Sem anúncios</h3><p>Assista sem interrupções, do começo ao fim.</p></div>
+          <span class="tk-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </li>
+        <li class="track reveal">
+          <span class="tk-n mono">A2</span>
+          <div class="tk-text"><h3>Downloads</h3><p>Salve vídeos e assista offline onde quiser.</p></div>
+          <span class="tk-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </li>
+        <li class="track reveal">
+          <span class="tk-n mono">A3</span>
+          <div class="tk-text"><h3>Segundo plano</h3><p>Continue ouvindo mesmo com o app fechado.</p></div>
+          <span class="tk-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </li>
+        <li class="track reveal">
+          <span class="tk-n mono">A4</span>
+          <div class="tk-text"><h3>YouTube Music</h3><p>Músicas sem anúncios, incluso na assinatura.</p></div>
+          <span class="tk-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </li>
+      </ol>
     </section>
 
     <!-- COMO FUNCIONA -->
     <section class="section" id="como-funciona">
-      <span class="kicker mono reveal">02 · passo a passo</span>
+      <span class="kicker mono reveal">lado B · passo a passo</span>
       <h2 class="title reveal">Como <span class="red">funciona?</span></h2>
       <p class="subtitle reveal">Três passos e pronto.</p>
 
-      <div class="steps" id="steps">
-        <div class="steps-line" aria-hidden="true"><span></span></div>
-        <div class="step reveal">
-          <span class="step-num">1</span>
-          <div class="step-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-          <div>
-            <h3>Você recebe um convite</h3>
-            <p>Depois do pagamento, enviamos o convite para o seu e-mail.</p>
-          </div>
-        </div>
-        <div class="step reveal">
-          <span class="step-num">2</span>
-          <div class="step-ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6s7 2 7 6M16 12l2 2 4-4"/></svg></div>
-          <div>
-            <h3>Aceita na sua conta</h3>
-            <p>É só aceitar diretamente na sua própria conta.</p>
-          </div>
-        </div>
-        <div class="step reveal">
-          <span class="step-num">3</span>
-          <div class="step-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z"/></svg></div>
-          <div>
-            <h3>E pronto!</h3>
-            <p>Agora é só aproveitar o Premium.</p>
-          </div>
-        </div>
-      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Você recebe um convite</h3>
+          <p>Depois do pagamento, enviamos o convite para o seu e-mail.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Aceita na sua conta</h3>
+          <p>É só aceitar diretamente na sua própria conta.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>E pronto!</h3>
+          <p>Agora é só aproveitar o Premium.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- OFERTA -->
@@ -182,18 +172,18 @@
       </div>
 
       <div class="offer-text">
-        <span class="kicker mono reveal">03 · oferta</span>
+        <span class="kicker mono reveal">lado C · a oferta</span>
         <h2 class="title left reveal">Garanta já <span class="red">o seu!</span></h2>
 
         <div class="offer-boxes">
-          <div class="box reveal">
+          <div class="box glass reveal">
             <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>
             <div>
               <strong class="red">Estoque limitado!</strong>
               <span>Apenas <b id="vagas">5</b> vagas</span>
             </div>
           </div>
-          <div class="box reveal">
+          <div class="box glass reveal">
             <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
             <div>
               <strong>Assinatura expira em</strong>
@@ -207,7 +197,7 @@
           <span class="big-price-value"><small>R$</small>6,99</span>
         </div>
 
-        <a href="#" class="btn btn-glow btn-lg js-whats magnetic reveal">Quero meu Premium</a>
+        <a href="#" class="btn btn-glow btn-lg js-whats reveal">Quero meu Premium</a>
 
         <ul class="trust reveal">
           <li><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Compra segura</li>
@@ -219,7 +209,7 @@
 
     <!-- FAQ -->
     <section class="section" id="duvidas">
-      <span class="kicker mono reveal">04 · dúvidas</span>
+      <span class="kicker mono reveal">lado D · dúvidas</span>
       <h2 class="title reveal">Dúvidas <span class="red">frequentes</span></h2>
       <div class="faq">
         <details class="reveal">
@@ -246,7 +236,7 @@
       <div class="final-moon" aria-hidden="true"></div>
       <span class="mono final-kicker">☾ boa noite, sem anúncios</span>
       <h2><em>Mais liberdade.</em><br><em class="red glow-text">Mais entretenimento.</em></h2>
-      <a href="#" class="btn btn-glow btn-lg js-whats magnetic">Chame agora no WhatsApp</a>
+      <a href="#" class="btn btn-glow btn-lg js-whats">Chame agora no WhatsApp</a>
     </section>
   </main>
 
@@ -256,7 +246,7 @@
   </footer>
 
   <!-- Barra fixa de compra (celular) -->
-  <div class="mobile-bar" id="mobileBar">
+  <div class="mobile-bar glass-rim" id="mobileBar">
     <div class="mobile-bar-price">
       <span class="mono">YouTube Premium</span>
       <strong>R$ 6,99</strong>
@@ -275,6 +265,6 @@
   <!-- Música de fundo: só carrega quando o visitante toca na página -->
   <audio id="bgm" src="assets/lofi%20musica.m4a" preload="none" loop></audio>
 
-  <script src="js/main.js?v=6" defer></script>
+  <script src="js/main.js?v=9" defer></script>
 </body>
 </html>

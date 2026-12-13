@@ -37,8 +37,6 @@ const nav = $("#nav");
 const progress = $("#progress");
 const mobileBar = $("#mobileBar");
 const hero = $(".hero");
-const steps = $("#steps");
-const stepsLine = $(".steps-line span");
 const parallaxEls = $$("[data-parallax]");
 
 let m = {};
@@ -48,8 +46,6 @@ function measure() {
     vh: window.innerHeight,
     max: document.documentElement.scrollHeight - window.innerHeight,
     heroH: hero.offsetHeight,
-    stepsTop: steps.getBoundingClientRect().top + sy,
-    stepsH: steps.offsetHeight,
     mobile: isMobile(),
     para: parallaxEls.map((el) => {
       const prev = el.style.transform;
@@ -61,11 +57,13 @@ function measure() {
   };
 }
 
-let lastBar = null, lastScrolled = null;
+let lastBar = null, lastScrolled = null, lastHasScrolled = null;
 function onScroll() {
   const y = window.scrollY;
   const scrolled = y > 20;
   if (scrolled !== lastScrolled) { nav.classList.toggle("scrolled", scrolled); lastScrolled = scrolled; }
+  const hasScrolled = y > 60;
+  if (hasScrolled !== lastHasScrolled) { document.body.classList.toggle("has-scrolled", hasScrolled); lastHasScrolled = hasScrolled; }
   progress.style.transform = `scaleX(${m.max > 0 ? Math.min(1, y / m.max) : 0})`;
 
   // barra de compra aparece depois do topo e some perto do final
@@ -73,13 +71,6 @@ function onScroll() {
   if (bar !== lastBar) { mobileBar.classList.toggle("show", bar); lastBar = bar; }
 
   if (reduceMotion) return;
-
-  // linha dos passos acompanha a rolagem (só quando está perto da tela)
-  const top = m.stepsTop - y;
-  if (top < m.vh && top + m.stepsH > 0) {
-    const p = Math.min(1, Math.max(0, (m.vh * 0.85 - top) / (m.stepsH + m.vh * 0.3)));
-    stepsLine.style.setProperty("--p", p.toFixed(3));
-  }
 
   // parallax leve só no computador
   if (!m.mobile) {
@@ -149,27 +140,7 @@ if (!reduceMotion && canHover) {
     });
   });
 
-  // luz vermelha seguindo o mouse nos cartões
-  $$(".card").forEach((card) => {
-    let rect;
-    card.addEventListener("mouseenter", () => (rect = card.getBoundingClientRect()));
-    card.addEventListener("mousemove", (e) => {
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    });
-  });
 
-  // botões "magnéticos"
-  $$(".magnetic").forEach((btn) => {
-    let rect;
-    btn.addEventListener("mouseenter", () => (rect = btn.getBoundingClientRect()));
-    btn.addEventListener("mousemove", (e) => {
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.3}px)`;
-    });
-    btn.addEventListener("mouseleave", () => (btn.style.transform = ""));
-  });
 }
 
 // ===== Onda ao tocar nos botões =====
@@ -188,6 +159,12 @@ if (!reduceMotion) {
 }
 
 // ===== FAQ abrindo e fechando suave =====
+function closeFaq(d) {
+  const body = $(".faq-body", d);
+  body.animate([{ height: `${body.offsetHeight}px`, opacity: 1 }, { height: "0px", opacity: 0 }],
+    { duration: 300, easing: "cubic-bezier(.22,1,.36,1)" })
+    .onfinish = () => { d.open = false; measure(); };
+}
 $$(".faq details").forEach((d) => {
   const summary = $("summary", d);
   const body = $(".faq-body", d);
@@ -196,10 +173,9 @@ $$(".faq details").forEach((d) => {
     e.preventDefault();
     const ease = "cubic-bezier(.22,1,.36,1)";
     if (d.open) {
-      body.animate([{ height: `${body.offsetHeight}px`, opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 320, easing: ease })
-        .onfinish = () => { d.open = false; measure(); };
+      closeFaq(d);
     } else {
-      $$(".faq details[open]").forEach((o) => o !== d && (o.open = false));
+      $$(".faq details[open]").forEach((o) => o !== d && closeFaq(o));
       d.open = true;
       body.animate([{ height: "0px", opacity: 0 }, { height: `${body.offsetHeight}px`, opacity: 1 }], { duration: 420, easing: ease })
         .onfinish = measure;
@@ -234,12 +210,13 @@ $$(".faq details").forEach((d) => {
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const mobile = w <= 860;
-    stars = Array.from({ length: mobile ? 45 : 100 }, () => ({
+    stars = Array.from({ length: mobile ? 45 : 100 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h * 0.85,
       r: Math.random() * 1.1 + 0.3,
       t: Math.random() * Math.PI * 2,
       s: Math.random() * 0.04 + 0.01,
+      warm: i % 5 === 0,
     }));
     flies = Array.from({ length: mobile ? 9 : 18 }, () => ({
       x: Math.random() * w,
@@ -257,9 +234,9 @@ $$(".faq details").forEach((d) => {
     last = now;
     ctx.clearRect(0, 0, w, h);
 
-    ctx.fillStyle = "#fff0e6";
     for (const s of stars) {
       s.t += s.s;
+      ctx.fillStyle = s.warm ? "#ffd0c8" : "#fff0e6";
       ctx.globalAlpha = 0.25 + (Math.sin(s.t) + 1) * 0.33;
       ctx.fillRect(s.x, s.y, s.r * 1.6, s.r * 1.6);
     }
@@ -281,15 +258,21 @@ $$(".faq details").forEach((d) => {
     if (shooting) {
       const s = shooting;
       s.x -= 16; s.y += 7; s.l = Math.min(s.l + 26, 160); s.life -= 0.035;
+      const alpha = Math.max(0, s.life);
       const grad = ctx.createLinearGradient(s.x, s.y, s.x + s.l, s.y - s.l * 0.45);
-      grad.addColorStop(0, `rgba(255, 245, 235, ${Math.max(0, s.life)})`);
-      grad.addColorStop(1, "rgba(255, 245, 235, 0)");
+      grad.addColorStop(0, `rgba(255, 245, 235, ${alpha})`);
+      grad.addColorStop(0.45, `rgba(255, 130, 120, ${alpha * 0.55})`);
+      grad.addColorStop(1, "rgba(255, 90, 90, 0)");
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(s.x, s.y);
       ctx.lineTo(s.x + s.l, s.y - s.l * 0.45);
       ctx.stroke();
+      ctx.fillStyle = `rgba(255, 250, 244, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 1.8, 0, Math.PI * 2);
+      ctx.fill();
       if (s.life <= 0) shooting = null;
     }
   }
